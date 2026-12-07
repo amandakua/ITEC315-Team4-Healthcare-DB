@@ -212,7 +212,7 @@ Amanda Amankwah - https://github.com/amandakua
 - GitHub repository creation
 - PowerPoint sections: Project Scope, Relationships, Functional Dependencies, 3NF, Validation Check, Database Update Check
 
-Faustina Mensah
+Faustina Mensah- https://github.com/fmensah2
 - Business Problem presentation section
 - Collection Overview section
 - ER Model contribution
