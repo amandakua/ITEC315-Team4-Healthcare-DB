@@ -1,16 +1,17 @@
 Healthcare Center Database Management System
+Team: Team 4
 
- Project Overview
+Project Overview:
 
 The Healthcare Centre Database Management System is a relational database which has been designed to improve the way in which the healthcare information of Towson Community Healthcare Centre is managed. It is a system which brings together all the patient records, appointments, medical staff information, treatment records, prescriptions, billing, insurance and payments into a single database. The system was built using SQLite and implemented via DB Browser for SQLite with a web portal developed using Python Flask.
 
-Business Problem
+Business Problem:
 
 Healthcare organisations hold massive amounts of data (patient data, staff data, appointments, prescriptions, billing, insurance etc). If you're managing that data manually you're going to end up with duplicates, data quality issues and a whole host of operational inefficiencies.
 
 The aim of this project is to build a secure and well-structured database management system which will improve accuracy, ensure data integrity and enable the delivery of meaningful business reporting and analysis to support the operation of the business.
 
- Database Technology
+Database Technology
 
 Database Management System: SQLite
 
@@ -22,7 +23,7 @@ SQLite was selected because it:
 - Offers an easy-to-use interface through DB Browser for SQLite
 - Allows rapid development and testing of SQL queries and constraints
 
- Project Scope
+Project Scope
 
 The database supports four major workflows:
 
@@ -33,23 +34,23 @@ The database supports four major workflows:
 - Treatment documentation
 - Prescription management
 
-Insurance Workflow
+Insurance Workflow:
 - Management of insurance providers
 - Multiple insurance policies per patient
 - Policy tracking
 
-Staff Workflow
+Staff Workflow:
 - Department assignment
 - Appointment participation tracking
 
- Financial Workflow
+ Financial Workflow:
 - Billing generation
 - Payment tracking
 - Outstanding balance reporting
 
  Database Structure
 
- Main Tables
+ Main Tables:
 
 1. Department
 2. Room
@@ -92,20 +93,20 @@ This structure minimises redundancy whilst maintaining data integrity.
 
 Integrity Constraints
 
- Entity Integrity
+ Entity Integrity:
 
 - Each table has a primary key.
 - Primary keys are unique and can't be NULL.
 - Use composite keys where appropriate.
 
- Referential Integrity
+ Referential Integrity:
 
 - Foreign keys reference valid parent records.
 - A patient must exist prior to an appointment being created.
 - Departments must exist prior to rooms and staff being assigned.
 - Treatment records, prescriptions, billing records and payments all require valid parent records.
 
- Domain Constraints
+ Domain Constraints:
 
 - Approved medical staff positions are mandated.
 - Patient gender values are restricted to valid entries.
@@ -132,22 +133,43 @@ Website Implementation
 
 A web portal was built using Python Flask and was directly connected to the SQLite database.
 
- Features
+ Features:
 
-- Dashboard metrics
-- Patient registration and directory management
-- Appointment scheduling
-- Billing and payment tracking
-- Clinical records management
-- CRUD database operations
+- Dashboard metrics: Displays real-time summary metrics (registered patients, total appointments, open/unpaid bills, and total outstanding patient balance) with quick-access navigation.
 
-Live Website
+- Patient registration and directory management: Supports registering new patients (`INSERT`), searching by patient name, ID, or phone number, and viewing full multi-table patient profiles (demographics, insurance policies, appointments, vitals/diagnoses, prescriptions, and billing history).
+
+- Appointment scheduling: Schedules new clinic appointments (`INSERT`) with room/patient assignments and displays upcoming and completed visits.
+
+- Billing and payment tracking: Logs installment payments (`INSERT`), validates that payments do not exceed `Remaining_Due`, and automatically updates `BILLING_RECORD.Payment_Status` (`Paid`, `Partially Paid`, or `Pending`) while pulling live totals from `vw_Billing_Summary`.
+
+- Clinical records management: Retrieves patient diagnoses and prescription histories from `vw_Patient_Clinical_Summary`.
+
+- CRUD database operations: Enforces `PRAGMA foreign_keys = ON`, `UNIQUE` constraints (blocking duplicate SSNs), and `CHECK` constraints (blocking non-positive payment amounts or invalid appointment statuses) with user-facing error banners.
+
+Live Website URL:
 
 https://aamankw7.pythonanywhere.com/
 
+Hosting Environment:
+
+Hosted exclusively on PythonAnywhere (`flask_app.py` connected directly to `/home/aamankw7/mysite/tchc_database.db` via Python's built-in `sqlite3` module).
+
+Tech Stack:
+
+Python 3, Flask, SQLite3, HTML5/CSS3
+
+
+
+
+AI Tool Disclosure
+
 AI assistance (Gemini) was used to assist with the Flask routing and interface development. All the CRUD operations and SQLite constraints have been tested and validated.
 
- Installation and Setup
+Verification 
+All generated routes, SQL queries, and forms were verified by our team through end-to-end testing on the live PythonAnywhere deployment against tchc_database.db confirming accurate record creation/updates and verifying that invalid inputs (such as duplicate SSNs, negative payments, and overpayments) are properly blocked by SQLite constraints.
+
+Installation and Setup
 
  Requirements
 
@@ -166,24 +188,24 @@ Steps
 6. Launch the Flask application:
 
 bash
-python app.py
+python flask_app.py
 
 7. Open up the local web server in your browser.
 
 Repository Contents
 
 - README.md
-- schema.sql
-- sample_data.sql
-- queries.sql
-- healthcare_database.db
-- Flask website files
+- proj_cre.sql
+- proj_ins.sql
+- proj_qeu.sql
+- tchc_database.db
+- flask_app.py
 - ER diagram documentation
-- PowerPoint presentation
+- Healthcare Database D3 presentation.pptx
 
 Team Contributions
 
-Amanda Amankwah
+Amanda Amankwah - https://github.com/amandakua
 - ER Model
 - Database creation
 - Website creation
